@@ -6,9 +6,13 @@
 <title>Documento PDF</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#ececec}main{max-width:1100px;margin:auto;padding:0 0 8px}canvas{display:block;width:100%;height:auto;background:white;margin:0 auto 6px}p{text-align:center;font:16px system-ui;padding:16px;color:#444}a{color:#185abd}
+
+.toolbar{position:sticky;top:0;z-index:10;display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid #d8dee4;font:15px system-ui;box-shadow:0 1px 4px #00000012}
+.download{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;background:#17633c;color:#fff;text-decoration:none;font-weight:600;min-height:44px}.download:hover{background:#104c2d}.download:focus-visible{outline:3px solid #2563eb;outline-offset:3px}.toolbar svg{width:20px;height:20px;flex-shrink:0}
 </style>
 </head>
 <body>
+<header class="toolbar"><a class="download" href="./documento.pdf" download="documento.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Descargar documento</a></header>
 <main id="viewer" aria-label="Documento PDF"><p id="status" role="status">Cargando documento…</p></main>
 <noscript><p><a href="./documento.pdf">Ver PDF</a></p></noscript>
 <script type="module">
