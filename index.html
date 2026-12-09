@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documento PDF</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#ececec}main{max-width:1100px;margin:auto;padding:0 0 8px}canvas{display:block;width:100%;height:auto;background:white;margin:0 auto 6px}p{text-align:center;font:16px system-ui;padding:16px;color:#444}a{color:#185abd}
+</style>
+</head>
+<body>
+<main id="viewer" aria-label="Documento PDF"><p id="status" role="status">Cargando documento…</p></main>
+<noscript><p><a href="./documento.pdf">Ver PDF</a></p></noscript>
+<script type="module">
+const viewer=document.getElementById('viewer');
+const status=document.getElementById('status');
+const base='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/';
+try {
+ const pdfjs=await import(base+'build/pdf.min.mjs');
+ pdfjs.GlobalWorkerOptions.workerSrc=base+'build/pdf.worker.min.mjs';
+ const pdf=await pdfjs.getDocument({url:'./documento.pdf',cMapUrl:base+'cmaps/',cMapPacked:true,standardFontDataUrl:base+'standard_fonts/',isEvalSupported:false}).promise;
+ for(let n=1;n<=pdf.numPages;n++){
+  const page=await pdf.getPage(n);
+  const initial=page.getViewport({scale:1});
+  const cssWidth=Math.min(viewer.clientWidth,1100);
+  const scale=Math.min(cssWidth*Math.min(window.devicePixelRatio||1,2)/initial.width,Math.sqrt(8000000/(initial.width*initial.height)));
+  const viewport=page.getViewport({scale});
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+  canvas.setAttribute('role','img');canvas.setAttribute('aria-label',`Página ${n} de ${pdf.numPages}`);
+  await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+  viewer.append(canvas);if(n===1)status.remove();
+ }
+}catch(err){
+ const message=document.createElement('p');message.textContent='No se pudo cargar el visor. ';
+ const link=document.createElement('a');link.href='./documento.pdf';link.textContent='Abrir PDF directamente';message.append(link);viewer.replaceChildren(message);
+}
+</script>
+</body>
+</html>
